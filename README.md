@@ -18,13 +18,49 @@ Open-source collaborative intrusion detection and prevention engine (IDS/IPS and
 | **Source** | [https://github.com/crowdsecurity/crowdsec](https://github.com/crowdsecurity/crowdsec) |
 | **Website** | [https://www.crowdsec.net/](https://www.crowdsec.net/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` / `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Most users — recommended. |
-| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
+## Storage layout and CLI
+
+Configuration files (`/config/etc`) and the SQLite database plus downloaded
+Hub data (`/config/data`) are persisted under `/config`. Inside the
+container, `/usr/local/etc/crowdsec`, `/etc/crowdsec`, and
+`/var/db/crowdsec/data` symlink into `/config`, so standard `cscli` commands
+work without extra flags:
+
+```sh
+podman exec crowdsec cscli metrics
+podman exec crowdsec cscli decisions list
+```
+
+## Log acquisition and collections
+
+Mount target service logs read-only into the container, add acquisition
+definitions under `/config/etc/acquis.d/*.yaml` (or edit
+`/config/etc/acquis.yaml`), and list matching Hub collections in
+`COLLECTIONS` (for example `crowdsecurity/nginx`, `crowdsecurity/caddy`,
+or `crowdsecurity/haproxy`). For logs from another host or router (such
+as OpenWRT or HAProxy), add a `source: syslog` listener under
+`/config/etc/acquis.d/` with a `listen_port` above 1024 (the container
+does not run as root) and publish that UDP port.
+
+## Bouncers and firewall remediation
+
+On FreeBSD or a router, a firewall bouncer
+(`security/crowdsec-firewall-bouncer`, OPNsense plugin, or OpenWRT
+firewall bouncer) connects to this container's LAPI on port `8080`.
+Reverse-proxy and application bouncers (Caddy, nginx, HAProxy,
+Cloudflare) connect to port `8080` the same way.
+
+Register bouncers with `cscli bouncers add <name>` or pass
+`BOUNCER_KEY_<name>=<api-key>` (or `BOUNCER_KEY_<name>_FILE=/path/to/key`)
+to auto-register on startup.
+
+## Optional ports
+
+Publish `6060` for Prometheus `/metrics` or `7422` when enabling an AppSec
+WAF listener in `/config/etc/acquis.d/`.
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -123,6 +159,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **CrowdSec** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install crowdsec
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -182,47 +226,11 @@ Open `http://<server>:8080` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `8080` | TCP | Local API (LAPI) |
 
-## Storage layout and CLI
-
-Configuration files (`/config/etc`) and the SQLite database plus downloaded
-Hub data (`/config/data`) are persisted under `/config`. Inside the
-container, `/usr/local/etc/crowdsec`, `/etc/crowdsec`, and
-`/var/db/crowdsec/data` symlink into `/config`, so standard `cscli` commands
-work without extra flags:
-
-```sh
-podman exec crowdsec cscli metrics
-podman exec crowdsec cscli decisions list
-```
-
-## Log acquisition and collections
-
-Mount target service logs read-only into the container, add acquisition
-definitions under `/config/etc/acquis.d/*.yaml` (or edit
-`/config/etc/acquis.yaml`), and list matching Hub collections in
-`COLLECTIONS` (for example `crowdsecurity/nginx`, `crowdsecurity/caddy`,
-or `crowdsecurity/haproxy`). For logs from another host or router (such
-as OpenWRT or HAProxy), add a `source: syslog` listener under
-`/config/etc/acquis.d/` with a `listen_port` above 1024 (the container
-does not run as root) and publish that UDP port.
-
-## Bouncers and firewall remediation
-
-On FreeBSD or a router, a firewall bouncer
-(`security/crowdsec-firewall-bouncer`, OPNsense plugin, or OpenWRT
-firewall bouncer) connects to this container's LAPI on port `8080`.
-Reverse-proxy and application bouncers (Caddy, nginx, HAProxy,
-Cloudflare) connect to port `8080` the same way.
-
-Register bouncers with `cscli bouncers add <name>` or pass
-`BOUNCER_KEY_<name>=<api-key>` (or `BOUNCER_KEY_<name>_FILE=/path/to/key`)
-to auto-register on startup.
-
-## Optional ports
-
-Publish `6060` for Prometheus `/metrics` or `7422` when enabling an AppSec
-WAF listener in `/config/etc/acquis.d/`.
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` / `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Most users — recommended. |
+| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
 
 **Architectures:** amd64, aarch64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
