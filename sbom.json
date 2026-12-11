@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-08T10:43:18Z",
+  "generated": "2026-12-11T17:19:19Z",
   "image": "crowdsec",
   "tags": {
     "pkg-amd64": {
-      "app_version": "1.8.1_3",
+      "app_version": "1.8.1_4",
       "arch": "amd64",
-      "generated": "2026-12-08T10:41:40Z",
+      "generated": "2026-12-11T17:18:21Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -259,14 +259,14 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "crowdsec",
-            "version": "1.8.1_3"
+            "version": "1.8.1_4"
           },
           {
             "licenses": [
@@ -1495,7 +1495,7 @@
           {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.26.11"
+            "version": "v1.26.12"
           }
         ],
         "java": [],
