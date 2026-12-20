@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-20T08:56:41Z",
+  "generated": "2026-12-20T09:32:46Z",
   "image": "crowdsec",
   "tags": {
     "pkg-aarch64": {
       "app_version": "1.8.1_4",
       "arch": "aarch64",
-      "generated": "2026-12-20T08:54:54Z",
+      "generated": "2026-12-20T09:30:56Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1522,7 +1522,7 @@
     "pkg-latest-aarch64": {
       "app_version": "1.8.3",
       "arch": "aarch64",
-      "generated": "2026-12-20T08:54:59Z",
+      "generated": "2026-12-20T09:31:01Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
