@@ -57,17 +57,17 @@ x-daemonless:
         level: advanced
       DISABLE_ONLINE_API:
         desc: "Disable Central API (CAPI) registration and community blocklist pulls"
-        type: boolean
+        type: bool
         optional: true
         level: advanced
       DISABLE_AGENT:
         desc: "Run only the Local API (LAPI) and disable the log processor agent (-no-cs)"
-        type: boolean
+        type: bool
         optional: true
         level: advanced
       NO_HUB_UPGRADE:
         desc: "Skip automatic CrowdSec Hub index updates and upgrades on startup"
-        type: boolean
+        type: bool
         optional: true
         level: advanced
       CUSTOM_HOSTNAME:
