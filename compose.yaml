@@ -3,7 +3,7 @@ name: crowdsec
 x-daemonless:
   title: "CrowdSec"
   icon: ":material-shield-lock:"
-  category: "Infrastructure"
+  category: "Security"
   description: "Open-source collaborative intrusion detection and prevention engine (IDS/IPS and AppSec WAF) with crowdsourced threat intelligence."
   upstream_url: "https://github.com/crowdsecurity/crowdsec"
   web_url: "https://www.crowdsec.net/"
